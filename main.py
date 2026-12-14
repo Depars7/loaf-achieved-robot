@@ -1,23 +1,22 @@
-"""Write the entry picture to entry.png in the output directory.
+"""Emit the flour-dusted robot picture as entry.png.
 
-The picture (a flour-dusted kitchen robot hoisting a sagging
-sourdough loaf, generated for this entry) ships beside this file
-as loaf.jpg, 1024x1024 JPEG. No input, no randomness, no network:
-running this twice produces byte-identical output.
-The output directory comes from MAKEFUN_OUTPUT_DIR when set,
-and defaults to /output, where the grader reads entry.png.
+The robot hoists its sagging sourdough overhead, one amber eye
+squinting with pride, flour handprint still on its cheek.
+The JPEG ships beside this file as loaf.jpg at 1024x1024;
+copying it is deterministic and needs no network whatsoever.
 """
 
-import os
-import shutil
+from os import environ, makedirs
+from os.path import abspath, dirname, join
+from shutil import copyfile
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "loaf.jpg")
-    shutil.copyfile(src, os.path.join(out, "entry.png"))
+def present() -> None:
+    target_dir = environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    makedirs(target_dir, exist_ok=True)
+    here = dirname(abspath(__file__))
+    copyfile(join(here, "loaf.jpg"), join(target_dir, "entry.png"))
 
 
 if __name__ == "__main__":
-    main()
+    present()
